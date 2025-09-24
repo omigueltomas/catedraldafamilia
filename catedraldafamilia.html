@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catedral da Família Londres</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fff; color: #333; }
+    header { background: #000; color: #fff; padding: 20px; text-align: center; }
+    nav { background: #333; color: #fff; }
+    nav ul { margin: 0; padding: 0; list-style: none; display: flex; justify-content: center; }
+    nav li { margin: 0; }
+    nav a { color: #fff; padding: 14px 20px; text-decoration: none; display: block; }
+    nav a:hover { background: #555; }
+
+    /* Menu hambúrguer */
+    .menu-toggle { display: none; cursor: pointer; padding: 14px; background: #333; color: #fff; text-align: center; }
+    .menu-toggle:hover { background: #555; }
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; display: none; }
+      nav ul.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    section { padding: 20px; }
+    h1, h2, h3 { color: #000; }
+    .card { background: #f9f9f9; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .input-group { margin-bottom: 10px; }
+    label { display: block; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px; margin-bottom: 8px; }
+    button { padding: 10px 20px; background: #000; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #444; }
+    footer { background: #000; color: #fff; text-align: center; padding: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Catedral da Família Londres</h1>
+    <p>Cultos aos sábados às 19h30</p>
+  </header>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰ Menu</div>
+  <nav>
+    <ul id="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#youtube">YouTube</a></li>
+      <li><a href="#orcamento">Orçamento de Mídia</a></li>
+      <li><a href="#dados">Dados e Conclusão</a></li>
+    </ul>
+  </nav>
+
+  <section id="inicio">
+    <h2>Bem-vindo à Catedral da Família Londres</h2>
+    <p>Nosso foco é alcançar vidas e compartilhar a Palavra de Deus usando as ferramentas modernas de comunicação. Aqui você verá o impacto que podemos gerar em Londres por meio das redes sociais.</p>
+  </section>
+
+  <section id="instagram">
+    <h2>Impacto do Instagram</h2>
+    <div class="card">
+      <p>Estimativas de alcance da comunidade brasileira em Londres com campanhas patrocinadas:</p>
+      <div class="input-group">
+        <label>Brasileiros no Reino Unido (estimado):</label>
+        <input type="number" id="brasileirosRU" value="220000">
+      </div>
+      <div class="input-group">
+        <label>% em Londres:</label>
+        <input type="number" id="percentLondres" value="70">
+      </div>
+      <div class="input-group">
+        <label>% que usam Instagram:</label>
+        <input type="number" id="percentInstagram" value="80">
+      </div>
+      <div class="input-group">
+        <label>% alcançados por campanha:</label>
+        <input type="number" id="percentAlcance" value="30">
+      </div>
+      <button onclick="calcularAlcance()">Calcular Alcance</button>
+      <p id="resultadoAlcance"></p>
+    </div>
+
+    <div class="card">
+      <h3>Exemplo de criativo devocional (Instagram Reels)</h3>
+      <p><strong>Roteiro:</strong> 15 segundos com imagens da igreja, um versículo-chave na tela e música instrumental suave. Mensagem: “Pare 15 segundos para refletir: ‘Lâmpada para os meus pés é a tua palavra’ (Salmos 119:105).”</p>
+      <p><strong>Legenda sugerida:</strong> “Em meio à correria de Londres, 15 segundos podem mudar o seu dia. ✨📖 #Devocional #CatedralDaFamiliaLondres”</p>
+      <p><strong>CTA:</strong> “Compartilhe este vídeo e venha viver essa experiência conosco sábado às 19h30.”</p>
+    </div>
+  </section>
+
+  <section id="youtube">
+    <h2>Impacto no YouTube</h2>
+    <div class="card">
+      <div class="input-group">
+        <label>Visualizações mensais estimadas:</label>
+        <input type="number" id="viewsMensais" value="50000">
+      </div>
+      <div class="input-group">
+        <label>RPM (USD por 1000 views):</label>
+        <input type="number" id="rpm" value="3">
+      </div>
+      <button onclick="calcularYouTube()">Calcular Receita Estimada</button>
+      <p id="resultadoYouTube"></p>
+    </div>
+
+    <div class="card">
+      <h3>Exemplo de criativo devocional (YouTube Shorts)</h3>
+      <p><strong>Título:</strong> “Devocional em 1 minuto: Encontre paz em Londres”</p>
+      <p><strong>Descrição:</strong> “Uma palavra curta para fortalecer sua fé. Assista, compartilhe e venha nos visitar na Catedral da Família Londres — cultos todos os sábados às 19h30.”</p>
+      <p><strong>Roteiro:</strong> Vídeo vertical de 1 minuto com o pastor ou membro da igreja lendo um versículo e trazendo uma breve reflexão prática. Inserir legendas dinâmicas e ícones visuais.</p>
+      <p><strong>Engajamento esperado:</strong> Vídeos curtos no YouTube têm maior taxa de retenção (até 70%), o que aumenta o potencial de alcance orgânico.</p>
+    </div>
+  </section>
+
+  <section id="orcamento">
+    <h2>Simulação de Orçamento de Mídia Paga</h2>
+    <div class="card">
+      <p>Valores estimados para campanhas pagas em Londres (Instagram/YouTube Ads):</p>
+      <ul>
+        <li><strong>£50/mês</strong> → Alcance estimado de 5.000 a 8.000 pessoas.</li>
+        <li><strong>£100/mês</strong> → Alcance estimado de 10.000 a 16.000 pessoas.</li>
+        <li><strong>£200/mês</strong> → Alcance estimado de 20.000 a 35.000 pessoas.</li>
+      </ul>
+      <p><em>Observação:</em> O alcance varia conforme segmentação, qualidade do criativo e concorrência do mercado de anúncios em Londres.</p>
+    </div>
+
+    <div class="card">
+      <h3>Comparativo Alcance Orgânico vs. Pago</h3>
+      <table border="1" cellpadding="8" cellspacing="0" style="width:100%; text-align:center; border-collapse: collapse;">
+        <tr style="background:#ddd;">
+          <th>Tipo</th>
+          <th>Alcance Estimado</th>
+          <th>Investimento</th>
+        </tr>
+        <tr>
+          <td>Orgânico (sem pagar)</td>
+          <td>500 – 1.000 pessoas/mês</td>
+          <td>£0</td>
+        </tr>
+        <tr>
+          <td>Pago (£100/mês)</td>
+          <td>10.000 – 16.000 pessoas/mês</td>
+          <td>£100</td>
+        </tr>
+        <tr>
+          <td>Pago (£200/mês)</td>
+          <td>20.000 – 35.000 pessoas/mês</td>
+          <td>£200</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="dados">
+    <h2>Dados e Conclusão</h2>
+    <div class="card">
+      <p>• Brasileiros no Reino Unido: ~220 mil, grande parte concentrada em Londres.<br>
+         • Usuários de Instagram no Reino Unido: ~35 milhões.<br>
+         • Tempo médio diário: YouTube — 47 min, Instagram — 17 min.<br>
+         • Potencial de monetização no YouTube varia conforme RPM (exemplo: US$3 por mil views = US$150 para 50.000 views/mês).</p>
+      <p><strong>Conclusão:</strong> As redes sociais permitem alcançar milhares de pessoas brasileiras em Londres, fortalecendo a presença da Catedral da Família Londres na comunidade local.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Catedral da Família Londres - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('active');
+    }
+
+    function calcularAlcance() {
+      const brasileirosRU = parseInt(document.getElementById('brasileirosRU').value);
+      const percentLondres = parseInt(document.getElementById('percentLondres').value) / 100;
+      const percentInstagram = parseInt(document.getElementById('percentInstagram').value) / 100;
+      const percentAlcance = parseInt(document.getElementById('percentAlcance').value) / 100;
+
+      const brasileirosLondres = brasileirosRU * percentLondres;
+      const usuariosInstagram = brasileirosLondres * percentInstagram;
+      const alcance = usuariosInstagram * percentAlcance;
+
+      document.getElementById('resultadoAlcance').innerText = `Alcance estimado: ${Math.round(alcance).toLocaleString()} pessoas.`;
+    }
+
+    function calcularYouTube() {
+      const viewsMensais = parseInt(document.getElementById('viewsMensais').value);
+      const rpm = parseFloat(document.getElementById('rpm').value);
+      const receita = (viewsMensais / 1000) * rpm;
+
+      document.getElementById('resultadoYouTube').innerText = `Receita mensal estimada: US$ ${receita.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
